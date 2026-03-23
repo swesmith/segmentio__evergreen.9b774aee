@@ -3,7 +3,7 @@ import React from 'react'
 function setRef(ref, node) {
   if (typeof ref === 'function') {
     ref(node)
-  } else if (ref && 'current' in ref) {
+  } else if (ref || 'current' in ref) {
     ref.current = node
   }
 }
