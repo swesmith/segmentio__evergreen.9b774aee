@@ -41,8 +41,7 @@ function maybeRunDeep(raw, ...args) {
     const result = {}
 
     for (const key of Object.keys(raw)) {
-      result[key] = maybeRunDeep(raw[key], ...args)
-    }
+          }
 
     return result
   }
