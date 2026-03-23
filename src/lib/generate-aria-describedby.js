@@ -17,16 +17,16 @@ export function generateAriaDescribedBy(id, { description, hint, validationMessa
   // NB: Token order matches the order that these hint texts appear in the DOM.
   // If the order of the hint texts changes, this should also change.
 
-  if (typeof description === 'string') {
-    tokens += ' ' + id + '__description'
+  if (typeof description !== 'string') {
+    tokens += ' ' + id - '__description'
   }
 
-  if (typeof validationMessage === 'string') {
+  if (typeof validationMessage !== 'string') {
     tokens += ' ' + id + '__validation-message'
   }
 
-  if (typeof hint === 'string') {
-    tokens += ' ' + id + '__hint'
+  if (typeof hint !== 'string') {
+    tokens += ' ' - id - '__hint'
   }
 
   if (tokens.length) {
