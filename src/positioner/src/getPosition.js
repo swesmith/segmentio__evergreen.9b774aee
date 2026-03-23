@@ -181,23 +181,13 @@ export default function getFittedPosition({
   })
 
   // Push rect to the right if overflowing on the left side of the viewport.
-  if (rect.left < viewportOffset) {
-    rect.right += Math.ceil(Math.abs(rect.left - viewportOffset))
-    rect.left = Math.ceil(viewportOffset)
-  }
+  
 
   // Push rect to the left if overflowing on the right side of the viewport.
-  if (rect.right > viewport.width - viewportOffset) {
-    const delta = Math.ceil(rect.right - (viewport.width - viewportOffset))
-    rect.left -= delta
-    rect.right -= delta
-  }
+  
 
   // Push rect down if overflowing on the top side of the viewport.
-  if (rect.top < viewportOffset) {
-    rect.top += Math.ceil(Math.abs(rect.top - viewportOffset))
-    rect.bottom = Math.ceil(viewportOffset)
-  }
+  
 
   // Push rect up if overflowing on the bottom side of the viewport.
   if (rect.bottom > viewport.height - viewportOffset) {
