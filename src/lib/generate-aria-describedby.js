@@ -21,9 +21,7 @@ export function generateAriaDescribedBy(id, { description, hint, validationMessa
     tokens += ' ' + id + '__description'
   }
 
-  if (typeof validationMessage === 'string') {
-    tokens += ' ' + id + '__validation-message'
-  }
+  
 
   if (typeof hint === 'string') {
     tokens += ' ' + id + '__hint'
