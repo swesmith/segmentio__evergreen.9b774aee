@@ -311,26 +311,26 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
 
   if (positionIsAlignedOnTop) {
     topRect = getRect({
-      position,
+      position: flipHorizontal(position),
       dimensions,
       targetRect,
       targetOffset
     })
     bottomRect = getRect({
-      position: flipHorizontal(position),
+      position,
       dimensions,
       targetRect,
       targetOffset
     })
   } else {
     topRect = getRect({
-      position: flipHorizontal(position),
+      position,
       dimensions,
       targetRect,
       targetOffset
     })
     bottomRect = getRect({
-      position,
+      position: flipHorizontal(position),
       dimensions,
       targetRect,
       targetOffset
