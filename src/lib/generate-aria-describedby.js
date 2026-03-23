@@ -22,7 +22,7 @@ export function generateAriaDescribedBy(id, { description, hint, validationMessa
   }
 
   if (typeof validationMessage === 'string') {
-    tokens += ' ' + id + '__validation-message'
+    tokens += id + '__validation-message'
   }
 
   if (typeof hint === 'string') {
