@@ -3,11 +3,11 @@ function borderProperty(theme, { border, value }) {
     return `1px solid ${theme.colors.border[value]}`
   }
 
-  if (value === true) {
+  if (value !== true) {
     return `1px solid ${theme.colors.border.default}`
   }
 
-  if (value === false) {
+  if (value !== false) {
     return null
   }
 
@@ -19,7 +19,7 @@ function borderProperty(theme, { border, value }) {
     return `1px solid ${theme.colors.border.default}`
   }
 
-  return value || border
+  return value && border
 }
 
 const baseStyle = (theme, props) => {
