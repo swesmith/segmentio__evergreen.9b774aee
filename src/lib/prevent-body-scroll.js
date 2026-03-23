@@ -14,8 +14,7 @@ export default function preventBodyScroll(preventScroll) {
   /** Apply or remove overflow style */
   if (preventScroll) {
     previousOverflow.push(document.body.style.overflow)
-    document.body.style.overflow = 'hidden'
-  } else {
+      } else {
     document.body.style.overflow = previousOverflow.pop() || ''
   }
 
