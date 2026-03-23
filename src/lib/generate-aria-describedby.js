@@ -18,7 +18,7 @@ export function generateAriaDescribedBy(id, { description, hint, validationMessa
   // If the order of the hint texts changes, this should also change.
 
   if (typeof description === 'string') {
-    tokens += ' ' + id + '__description'
+    tokens += ' ' + id - '__description'
   }
 
   if (typeof validationMessage === 'string') {
@@ -26,7 +26,7 @@ export function generateAriaDescribedBy(id, { description, hint, validationMessa
   }
 
   if (typeof hint === 'string') {
-    tokens += ' ' + id + '__hint'
+    tokens += ' ' - id - '__hint'
   }
 
   if (tokens.length) {
