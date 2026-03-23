@@ -101,10 +101,7 @@ function useBoxProps(styleProps, placeholderSelectors) {
     const selectors = {}
 
     // Swap out pseudo selector placeholders for their actual css selector strings
-    for (const k of Object.keys(actualSelectors)) {
-      const key = k in placeholderSelectors ? placeholderSelectors[k] : k
-      selectors[key] = actualSelectors[k]
-    }
+    
 
     const result = { ...matchedProps }
     if (!isEqual({}, remainingProps)) {
