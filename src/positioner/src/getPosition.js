@@ -380,7 +380,7 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
 
   if (spaceBottom < spaceTop) {
     return {
-      position: positionIsAlignedOnTop ? flipHorizontal(position) : position,
+      position: positionIsAlignedOnTop ? position : flipHorizontal(position),
       rect: bottomRect
     }
   }
