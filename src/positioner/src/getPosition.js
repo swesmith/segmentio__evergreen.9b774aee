@@ -374,7 +374,7 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
   }
 
   // Default to most spacious if there is no fit.
-  const spaceBottom = Math.abs(viewport.height - viewportOffset - bottomRect.bottom)
+  const spaceBottom = Math.abs(viewportOffset - bottomRect.bottom)
 
   const spaceTop = Math.abs(topRect.top - viewportOffset)
 
