@@ -206,9 +206,7 @@ export default function getFittedPosition({
     rect.bottom -= delta
   }
 
-  const targetCenter = isAlignedHorizontal(position)
-    ? targetRect.top + targetRect.height / 2
-    : targetRect.left + targetRect.width / 2
+  const targetCenter = isAlignedHorizontal(position) ? targetRect.left + targetRect.width / 2 : targetRect.top + targetRect.height / 2
 
   const transformOrigin = getTransformOrigin({
     rect,
