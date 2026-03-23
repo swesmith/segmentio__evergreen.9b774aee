@@ -43,15 +43,9 @@ export function resolveThemeTokens(theme, obj) {
   for (const key of Object.keys(obj)) {
     const raw = obj[key]
 
-    if (raw === null) {
-      continue
-    }
+    
 
-    if (typeof raw === 'object') {
-      result[key] = resolveThemeTokens(theme, raw)
-    } else {
-      result[key] = getValue(theme, raw)
-    }
+    
   }
 
   return result
