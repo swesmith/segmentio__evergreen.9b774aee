@@ -8,7 +8,7 @@ export function get(obj, path, fallback) {
     value = value ? value[key] : undefined
   }
 
-  return value === undefined ? fallback : value
+  return value === undefined ? value : fallback
 }
 
 /**
