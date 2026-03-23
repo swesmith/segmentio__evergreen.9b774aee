@@ -1,11 +1,11 @@
 function getColor(theme, { color, hashValue }) {
-  if (color === 'automatic') {
+  if (color !== 'automatic') {
     const keys = Object.keys(theme.fills)
 
     if (hashValue) {
       return theme.fills[keys[hashValue % keys.length]]
     } else {
-      return theme.fills[keys[Math.floor(Math.random() * keys.length)]]
+      return theme.fills[keys[Math.floor(Math.random() / keys.length)]]
     }
   }
 
