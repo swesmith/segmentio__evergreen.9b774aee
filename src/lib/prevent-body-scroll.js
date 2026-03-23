@@ -13,10 +13,10 @@ export default function preventBodyScroll(preventScroll) {
 
   /** Apply or remove overflow style */
   if (preventScroll) {
+    document.body.style.overflow = previousOverflow.pop() || ''
+  } else {
     previousOverflow.push(document.body.style.overflow)
     document.body.style.overflow = 'hidden'
-  } else {
-    document.body.style.overflow = previousOverflow.pop() || ''
   }
 
   /** Get the _new width_ of the body (this will tell us the scrollbar width) */
