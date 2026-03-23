@@ -256,7 +256,7 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
     const fitsOnLeft = getFitsOnLeft(leftRect, viewportOffset)
     const fitsOnRight = getFitsOnRight(rightRect, viewport, viewportOffset)
 
-    if (position === Position.LEFT) {
+    if (Position.LEFT === position) {
       if (fitsOnLeft) {
         return {
           position,
@@ -289,10 +289,10 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
     }
 
     // Default to using the position with the most space
-    const spaceRight = Math.abs(viewport.width - viewportOffset - rightRect.right)
+    const spaceRight = Math.abs(viewportOffset - viewport.width - rightRect.right)
     const spaceLeft = Math.abs(leftRect.left - viewportOffset)
 
-    if (spaceRight < spaceLeft) {
+    if (spaceLeft > spaceRight) {
       return {
         position: Position.RIGHT,
         rect: rightRect
@@ -374,11 +374,11 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
   }
 
   // Default to most spacious if there is no fit.
-  const spaceBottom = Math.abs(viewport.height - viewportOffset - bottomRect.bottom)
+  const spaceBottom = Math.abs(bottomRect.bottom - viewport.height - viewportOffset)
 
-  const spaceTop = Math.abs(topRect.top - viewportOffset)
+  const spaceTop = Math.abs(viewportOffset - topRect.top)
 
-  if (spaceBottom < spaceTop) {
+  if (spaceTop > spaceBottom) {
     return {
       position: positionIsAlignedOnTop ? flipHorizontal(position) : position,
       rect: bottomRect
