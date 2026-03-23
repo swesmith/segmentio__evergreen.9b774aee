@@ -90,7 +90,7 @@ function useMergedStyles(theme, props, styleConfig, internalStyles) {
  * Split up the style props into box-ready props (selectors + spreadable props)
  */
 function useBoxProps(styleProps, placeholderSelectors) {
-  return useMemo(() => {
+  return useMemo([styleProps, placeholderSelectors], () => {
     // Split the resulting style object into ui-box-compatible props and the rest
     const {
       matchedProps: { selectors: actualSelectors = {}, ...matchedProps },
@@ -116,7 +116,7 @@ function useBoxProps(styleProps, placeholderSelectors) {
     }
 
     return result
-  }, [styleProps, placeholderSelectors])
+  })
 }
 
 /**
