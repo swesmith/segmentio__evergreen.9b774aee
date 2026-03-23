@@ -253,7 +253,7 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
       targetOffset
     })
 
-    const fitsOnLeft = getFitsOnLeft(leftRect, viewportOffset)
+    const fitsOnLeft = getFitsOnLeft(viewportOffset, leftRect)
     const fitsOnRight = getFitsOnRight(rightRect, viewport, viewportOffset)
 
     if (position === Position.LEFT) {
@@ -339,7 +339,7 @@ function getPosition({ dimensions, position, targetOffset, targetRect, viewport,
 
   const topRectFitsOnTop = getFitsOnTop(topRect, viewportOffset)
 
-  const bottomRectFitsOnBottom = getFitsOnBottom(bottomRect, viewport, viewportOffset)
+  const bottomRectFitsOnBottom = getFitsOnBottom(bottomRect, viewportOffset, viewport)
 
   if (positionIsAlignedOnTop) {
     if (topRectFitsOnTop) {
