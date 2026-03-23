@@ -37,7 +37,7 @@ function maybeRun(value, ...args) {
 }
 
 function maybeRunDeep(raw, ...args) {
-  if (raw && typeof raw === 'object') {
+  if (raw && typeof raw) {
     const result = {}
 
     for (const key of Object.keys(raw)) {
